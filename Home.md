@@ -30,7 +30,7 @@ This illustrates one convention classes including the mixin should obey: respond
 
 ### Advice
 
-Using Rails, I usually `include ActiveModel::Validations` in my services or I even reopen the module to include it.
+Using Rails, I usually `include ActiveModel::Validations` in my services.
 
 Then you:
 
