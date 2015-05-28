@@ -18,7 +18,7 @@ The Following are equivalent:
       include Waterfall
 
       def call
-        self.new.chain{ 1 + 1 }
+        self.chain{ 1 + 1 }
       end
     end
 
