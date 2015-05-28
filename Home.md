@@ -32,7 +32,7 @@ This illustrates one convention classes including the mixin should obey: respond
 
 Using Rails, I usually `include ActiveModel::Validations` in my services.
 
-Then you:
+Thus you:
 
 * have a standard way to deal with errors
 * can deal with multiple errors
