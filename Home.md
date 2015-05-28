@@ -14,7 +14,7 @@ The point is to be able to be able to chain an expected set of actions whenever 
 
 The Following are equivalent:
 
-    class MyWaterfall
+    class MyService
       include Waterfall
 
       def call
@@ -23,7 +23,7 @@ The Following are equivalent:
     end
 
     Wf.new.chain{ 1 + 1 }
-    MyWaterfall.new.call
+    MyService.new.call
 
 
 This illustrates one convention classes including the mixin should obey: respond to `call`
