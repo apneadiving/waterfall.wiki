@@ -58,10 +58,11 @@ The child waterfall would have the following outflow: `{ bar: 1, baz: 2 }`
 
 This illustrates that when the block returns a value which is not a waterfall, it stores the returned value of the block inside the `name_or_mapping` key of the `outflow` or doesnt store it if `name_or_mapping` is nil.
 
-Be aware that those are equivalent:
+Be aware those are equivalent:
 
     Wf.new.chain(:foo) { 1 }
     Wf.new.chain{|outflow| outflow[:foo] = 1 }
+    Wf.new.chain{|outflow, waterfall| waterfall.update_outflow(:foo, 1) }
 
 ##### when block returns a waterfall
 
@@ -101,5 +102,4 @@ Its `error_pool` would be `"errrrr"` and it would be `puts` as a result of the `
 ### when_truthy(&block) | block signature: (error_pool, waterfall)
 
 Behaves the same as `when_falsy` except it dams when its return value is truthy
-
 
