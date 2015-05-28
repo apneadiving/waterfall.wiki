@@ -99,7 +99,12 @@ As a result the example above would return a waterfall object having its `outflo
 
 Its `error_pool` would be `"errrrr"` and it would be `puts` as a result of the `on_dam`
 
+Be aware those are equivalent:
+
+    Wf.new.when_falsy{ false }.dam{ 'errrr' }
+    Wf.new.chain{ |outflow, waterfall| waterfall.dam('errrr') unless false }
+
+
 ### when_truthy(&block) | block signature: (error_pool, waterfall)
 
 Behaves the same as `when_falsy` except it dams when its return value is truthy
-
