@@ -1,6 +1,6 @@
 ## Predicates
 
-### Chain(name_or_mapping = nil, &block)
+### chain(name_or_mapping = nil, &block)
 
 Chain is the main predicate, what it does depends on what the block returns
 
@@ -29,3 +29,25 @@ If `name_or_mapping` is `nil`, the main waterfall's `outflow` wouldnt be affecte
 If `name_or_mapping` is a `hash`, the format must be read as `{ name_in_parent_waterfall: :name_from_child_waterfall}`. In the above example, the child returned an `outflow` with `a `bar` key which has be renamed as `foo` in the main one.
 
 It may look useless, because most of the time you may not rename, but... It makes things clear. You know exactly what you expect, you know exactly that you dont expect the rest the child may provide.
+
+### when_falsy(&block)
+
+This predicate must ***always*** be used followed with `dam` like:
+
+    Wf.new
+      .chain(:foo) { 1 } 
+      .when_falsy { true } 
+       .dam { "this wouldnt be executed"  }
+      .when_falsy { false } 
+       .dam { "errrrr"  }
+      .chain(:bar) { 2 } 
+      .chain(:baz) { 3 } 
+      .on_dam {|error_pool| puts error_pool  }
+
+If the block returns a falsy value, it executes the `dam` block, which will store the returned value in the `error_pool`.
+
+Once the waterfall is dammed, all following `chain` blocks are skipped (wont be executed). And all the following `on_dam` block would be executed.
+
+As a result the example above would return a waterfall object having its `outflow` equal to `{ foo: 1 }`. Remember, its has been dammed before `bar` and `baz` would have been set.
+
+Its `error_pool` would be `"errrrr"`.
