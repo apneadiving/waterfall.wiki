@@ -1,3 +1,44 @@
+## Wf object
+
+The `Wf` class just includes the `Waterfall` module. It makes it easy to create standalone waterfalls mostly to chain actions or to chain services including `Waterfall` or returning a `Wf` object.
+
+Basically `chain` statements are executed in the order they appear. But if ever the waterfall is dammed, they are skipped.
+
+If a main waterfall chains another waterfall and the child waterfall is dammed, the main waterfall would be dammed.
+
+The point is to be able to be able to chain an expected set of actions whenever everything works fine. And to be able to quickly stop and get the errors back whenever something wrong happens.
+
+## Waterfall mixin
+
+### Overview
+
+The Following are equivalent:
+
+    class MyWaterfall
+      include Waterfall
+
+      def call
+        self.new.chain{ 1 + 1 }
+      end
+    end
+
+    Wf.new.chain{ 1 + 1 }
+    MyWaterfall.new.call
+
+
+This illustrates one convention classes including the mixin should obey: respond to `call`
+
+### Advice
+
+Using Rails, I usually `include ActiveModel::Validations` in my services or I even reopen the module to include it.
+
+This makes a great standard way to :
+
+* have a standard way to deal with errors
+* deal with multiple errors
+* support I18n out of the box
+* lets you use your model errors out of the box
+
 ## Predicates
 
 ### chain(name_or_mapping = nil, &block)
@@ -55,4 +96,6 @@ Its `error_pool` would be `"errrrr"` and it would be `puts` as a result of the `
 ### when_truthy(&block)
 
 Behaves the same as `when_falsy` except it dams when its return value is truthy
+
+
 
