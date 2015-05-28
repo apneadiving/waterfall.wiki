@@ -51,3 +51,8 @@ Once the waterfall is dammed, all following `chain` blocks are skipped (wont be 
 As a result the example above would return a waterfall object having its `outflow` equal to `{ foo: 1 }`. Remember, its has been dammed before `bar` and `baz` would have been set.
 
 Its `error_pool` would be `"errrrr"` and it would be `puts` as a result of the `on_dam`
+
+### when_truthy(&block)
+
+Behaves the same as `when_falsy` except it dams when its return value is truthy
+
