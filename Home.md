@@ -41,7 +41,7 @@ Thus you:
 
 ## Predicates
 
-### chain(name_or_mapping = nil, &block)
+### chain(name_or_mapping = nil, &block) | block signature: (outflow, waterfall)
 
 Chain is the main predicate, what it does depends on what the block returns
 
@@ -58,6 +58,11 @@ The child waterfall would have the following outflow: `{ bar: 1, baz: 2 }`
 
 This illustrates that when the block returns a value which is not a waterfall, it stores the returned value of the block inside the `name_or_mapping` key of the `outflow` or doesnt store it if `name_or_mapping` is nil.
 
+Be aware that those are equivalent:
+
+    Wf.new.chain(:foo) { 1 }
+    Wf.new.chain{|outflow| outflow[:foo] = 1 }
+
 ##### when block returns a waterfall
 
 The main waterfall would have the following outflow: `{ foo: 1 }`
@@ -71,7 +76,7 @@ If `name_or_mapping` is a `hash`, the format must be read as `{ name_in_parent_w
 
 It may look useless, because most of the time you may not rename, but... It makes things clear. You know exactly what you expect, you know exactly that you dont expect the rest the child may provide.
 
-### when_falsy(&block)
+### when_falsy(&block) | block signature: (error_pool, waterfall)
 
 This predicate must ***always*** be used followed with `dam` like:
 
@@ -93,9 +98,8 @@ As a result the example above would return a waterfall object having its `outflo
 
 Its `error_pool` would be `"errrrr"` and it would be `puts` as a result of the `on_dam`
 
-### when_truthy(&block)
+### when_truthy(&block) | block signature: (error_pool, waterfall)
 
 Behaves the same as `when_falsy` except it dams when its return value is truthy
-
 
 
