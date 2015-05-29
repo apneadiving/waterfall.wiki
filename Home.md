@@ -94,7 +94,7 @@ If the block returns a falsy value, it executes the `dam` block, which will stor
 
 Once the waterfall is dammed, all following `chain` blocks are skipped (wont be executed). And all the following `on_dam` block would be executed.
 
-As a result the example above would return a waterfall object having its `outflow` equal to `{ foo: 1 }`. Remember, its has been dammed before `bar` would have been set.
+As a result the example above would return a waterfall object having its `outflow` equal to `{ foo: 1 }`. Remember: it has been dammed before `bar` would have been set.
 
 Its `error_pool` would be `"errrrr"` and it would be `puts` as a result of the `on_dam`
 
