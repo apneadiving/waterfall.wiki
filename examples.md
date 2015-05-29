@@ -65,7 +65,7 @@ class AcceptInvitation
       .chain { @referrer = User.find_by(id: @referrer_id) }
       .when_falsy { valid? }
         .dam { errors }
-      .chain_wf(invitee: :authenticated_user) { AuthenticateFromInvitationToken.new(token) }
+      .chain(invitee: :authenticated_user) { AuthenticateFromInvitationToken.new(token) }
       .chain { |outflow| referrer.complete_affiliation_for(outflow[:invitee]) }
   end
 end
@@ -93,7 +93,7 @@ end
 # in controller
 def accept_invitation
   Wf.new
-    .chain_wf(invitee: :invitee) { AcceptInvitation.new(params[:referrer_id], params[:token]) }
+    .chain(invitee: :invitee) { AcceptInvitation.new(params[:referrer_id], params[:token]) }
     .chain do |outflow|
       @invitee = outflow[:invitee]
       render :invitation_form
