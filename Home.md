@@ -143,10 +143,11 @@ But there is a bit more
     Wf.new
       .chain { WaterfallService1.new }
       .chain { WaterfallService2.new }
+      .chain { WaterfallService3.new }
       .on_dam {|errors| puts errors }
 
 Imagine `WaterfallService2` is dammed. If your service fails, you have to undo what must be undone yourself since failure can happen in the middle of the process. But what about all the previous services I called?
 
 Well failure has to propagate and things done **before** could be undone.
 
-If ever you implement a `rollback` instance method, it would be executed for each of the previously called services. In our example, if `WaterfallService2` is dammed and `WaterfallService1` implements a `rollback` method, it would be executed once the `on_dam` is reached.
+If ever you implement a `rollback` instance method, it would be executed for each of the previously called services. In our example, if `WaterfallService2` is dammed and `WaterfallService1` implements a `rollback` method, it would be executed once the `on_dam` is reached. Obviously `WaterfallService3` has not been called nor rollback during this process.
