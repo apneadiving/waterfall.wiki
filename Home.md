@@ -151,3 +151,24 @@ Imagine `WaterfallService2` is dammed. If your service fails, you have to undo w
 Well failure has to propagate and things done **before** could be undone.
 
 If ever you implement a `rollback` instance method, it would be executed for each of the previously called services. In our example, if `WaterfallService2` is dammed and `WaterfallService1` implements a `rollback` method, it would be executed once the `on_dam` is reached. Obviously `WaterfallService3` has not been called nor rollback during this process.
+
+## Testing a Waterfall service
+
+Say I have this service:
+
+    class CreateApiCredentials
+      include Waterfall
+      def initialize(user_params)
+        @user_params = user_params
+      end
+
+    if user = User.authenticate(context.email, context.password)
+      context.user = user
+      context.token = user.secret_token
+    else
+      context.fail!(message: "authenticate_user.failure")
+    end
+      def call
+        self.chain
+      end
+    end
