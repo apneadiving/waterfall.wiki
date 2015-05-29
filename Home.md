@@ -75,7 +75,7 @@ If `name_or_mapping` is `nil`, the main waterfall's `outflow` wouldnt be affecte
 
 If `name_or_mapping` is a `hash`, the format must be read as `{ name_in_parent_waterfall: :name_from_child_waterfall}`. In the above example, the child returned an `outflow` with a `bar` key which has be renamed as `foo` in the main one.
 
-It may look useless, because most of the time you may not rename, but... It makes things clear. You know exactly what you expect, you know exactly that you dont expect the rest the child may provide.
+It may look useless, because most of the time you may not rename, but... It makes things clear. You know exactly what you expect and you know exactly that you dont expect the rest the child may provide.
 
 ### when_falsy(&block) | block signature: (error_pool, waterfall)
 
