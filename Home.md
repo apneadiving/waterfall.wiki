@@ -156,19 +156,58 @@ If ever you implement a `rollback` instance method, it would be executed for eac
 
 Say I have this service:
 
-    class CreateApiCredentials
+    class AuthenticateUser
       include Waterfall
-      def initialize(user_params)
-        @user_params = user_params
+      include ActiveModel::Validations
+
+      validates :user, presence: true
+      attr_reader :user
+
+      def initialize(email, password)
+        @email, @password = email, @password
       end
 
-    if user = User.authenticate(context.email, context.password)
-      context.user = user
-      context.token = user.secret_token
-    else
-      context.fail!(message: "authenticate_user.failure")
-    end
       def call
-        self.chain
+        self
+          .chain { @user = User.authenticate(@email, @password) }
+          .when_falsy { valid? }
+             .dam { errors }
+          .chain(:user) { user }
       end
+    end
+
+I could spec it this way:
+
+    describe AuthenticateUser do
+      subject(:service) { AuthenticateUser.new(email: "john@example.com", password: "secret").call }
+
+      context "when given valid credentials" do
+        let(:user) { double(:user) }
+
+        before do
+          allow(User).to receive(:authenticate).with("john@example.com", "secret").and_return(user)
+        end
+
+        it "succeeds" do
+          expect(service.dammed?).to be false
+        end
+
+        it "provides the user" do
+          expect(service.outflow[:user]).to eq(user)
+        end
+      end
+
+      context "when given invalid credentials" do
+        before do
+          allow(User).to receive(:authenticate).with("john@example.com", "secret").and_return(nil)
+        end
+
+        it "fails" do
+          expect(service.dammed?).to be true
+        end
+
+        it "provides a failure message" do
+          expect(service.error_pool).to be_present
+        end
+      end  
     end
