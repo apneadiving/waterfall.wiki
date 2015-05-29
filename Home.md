@@ -88,14 +88,13 @@ This predicate must ***always*** be used followed with `dam` like:
       .when_falsy { false } 
        .dam { "errrrr"  }
       .chain(:bar) { 2 } 
-      .chain(:baz) { 3 } 
       .on_dam {|error_pool| puts error_pool  }
 
 If the block returns a falsy value, it executes the `dam` block, which will store the returned value in the `error_pool`.
 
 Once the waterfall is dammed, all following `chain` blocks are skipped (wont be executed). And all the following `on_dam` block would be executed.
 
-As a result the example above would return a waterfall object having its `outflow` equal to `{ foo: 1 }`. Remember, its has been dammed before `bar` and `baz` would have been set.
+As a result the example above would return a waterfall object having its `outflow` equal to `{ foo: 1 }`. Remember, its has been dammed before `bar` would have been set.
 
 Its `error_pool` would be `"errrrr"` and it would be `puts` as a result of the `on_dam`
 
