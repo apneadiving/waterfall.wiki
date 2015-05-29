@@ -107,3 +107,46 @@ Be aware those are equivalent:
 ### when_truthy(&block) | block signature: (error_pool, waterfall)
 
 Behaves the same as `when_falsy` except it dams when its return value is truthy
+
+## Syntactic sugar
+
+You may have noticed that I usually write:
+
+    class MyWaterfall
+      include Waterfall
+      def call
+        self.chain { 1 }
+      end
+    end
+
+    Wf.new
+      .chain { MyWaterfall.new }
+
+instead of
+
+    Wf.new
+      .chain { MyWaterfall.new.call }
+
+Both are the same: if a block returns a waterfall which was not executed, it will execute it (hence the `call` convention)
+
+## Error propagation
+
+Whenever a a waterfall is dammed, all the following chains are skipped. 
+
+* all the following chains are skipped
+* all `on_dam` blocks are executed
+
+### Rollback
+
+But there is a bit more
+
+    Wf.new
+      .chain { WaterfallService1.new }
+      .chain { WaterfallService2.new }
+      .on_dam {|errors| puts errors }
+
+Imagine `WaterfallService2` is dammed. If your service fails, you have to undo what must be undone yourself since failure can happen in the middle of the process. But what about all the previous services I called?
+
+Well failure has to propagate and things done **before** could be undone.
+
+If ever you implement a `rollback` instance method, it would be executed for each of the previously called services. In our example, if `WaterfallService2` is dammed and `WaterfallService1` implements a `rollback` method, it would be executed once the `on_dam` is reached.
