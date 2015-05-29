@@ -179,7 +179,7 @@ Say I have this service:
 I could spec it this way:
 
     describe AuthenticateUser do
-      subject(:service) { AuthenticateUser.new(email: "john@example.com", password: "secret").call }
+      subject(:service) { AuthenticateUser.new("john@example.com", "secret").call }
 
       context "when given valid credentials" do
         let(:user) { double(:user) }
