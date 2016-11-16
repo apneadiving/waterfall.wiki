@@ -1,0 +1,1 @@
+[chain](https://github.com/apneadiving/waterfall/wiki/Predicates#chainname_or_mapping--nil-block--block-signature-outflow-waterfall)
