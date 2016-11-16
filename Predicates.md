@@ -1,6 +1,7 @@
 - [chain](https://github.com/apneadiving/waterfall/wiki/Predicates#chainname_or_mapping--nil-block--block-signature-outflow-waterfall)
 - [when_falsy](https://github.com/apneadiving/waterfall/wiki/Predicates#when_falsyblock--block-signature-error_pool-waterfall)
 - [when_truthy](https://github.com/apneadiving/waterfall/wiki/Predicates#when_truthyblock--block-signature-error_pool-waterfall)
+- [dam]()
 - [on_dam](https://github.com/apneadiving/waterfall/wiki/Predicates#on_damblock--block-signature-error_pool-outflow-waterfall)
 
 ### chain(name_or_mapping = nil, &block) | block signature: (outflow, waterfall)
@@ -75,6 +76,10 @@ Wf.new.chain{ |outflow, waterfall| waterfall.dam('errrr') unless false }
 ### when_truthy(&block) | block signature: (error_pool, waterfall)
 
 Behaves the same as `when_falsy` except it dams when its return value is truthy
+
+### dam(any_object)
+
+Dams the flow with the object provided.
 
 ### on_dam(&block) | block signature: (error_pool, outflow, waterfall)
 
