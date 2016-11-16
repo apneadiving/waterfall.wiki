@@ -70,3 +70,13 @@ Wf.new.chain{ |outflow, waterfall| waterfall.dam('errrr') unless false }
 ### when_truthy(&block) | block signature: (error_pool, waterfall)
 
 Behaves the same as `when_falsy` except it dams when its return value is truthy
+
+### on_dam(&block) | block signature: (error_pool, outflow, waterfall)
+
+Its block is executed whenever the waterfall is dammed, skipped otherwise.
+
+```ruby
+Wf.new
+  .when_falsy { false }
+  .on_dam {|error_pool, outflow, waterfall| puts error_pool  }
+```
