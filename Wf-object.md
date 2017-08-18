@@ -1,4 +1,4 @@
-The `Wf` class just includes the `Waterfall` module. It makes it easy to create standalone waterfalls mostly to chain actions or to chain services including `Waterfall` or returning a `Wf` object.
+The `Wf` class just includes the `Waterfall` module (and `Flow` is just its alias). It makes it easy to create standalone waterfalls mostly to chain actions or to chain services including `Waterfall` or returning a `Wf` object.
 
 Basically `chain` statements are executed in the order they appear. But if ever the waterfall is dammed, they are skipped.
 
