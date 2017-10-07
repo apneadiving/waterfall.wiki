@@ -43,7 +43,7 @@ If `name_or_mapping` is a `hash`, the format must be read as `{ name_in_parent_w
 
 It may look useless, because most of the time you may not rename, but... It makes things clear. You know exactly what you expect and you know exactly that you dont expect the rest the child may provide.
 
-### when_falsy(&block) | block signature: (error_pool, waterfall)
+### when_falsy(&block) | block signature: (outflow, waterfall)
 
 This predicate must ***always*** be used followed with `dam` like:
 
@@ -73,7 +73,7 @@ Wf.new.when_falsy{ false }.dam{ 'errrr' }
 Wf.new.chain{ |outflow, waterfall| waterfall.dam('errrr') unless false }
 ```
 
-### when_truthy(&block) | block signature: (error_pool, waterfall)
+### when_truthy(&block) | block signature: (outflow, waterfall)
 
 Behaves the same as `when_falsy` except it dams when its return value is truthy
 
