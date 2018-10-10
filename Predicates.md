@@ -1,6 +1,6 @@
 - [chain](https://github.com/apneadiving/waterfall/wiki/Predicates#chainname_or_mapping--nil-block--block-signature-outflow-waterfall)
-- [when_falsy](https://github.com/apneadiving/waterfall/wiki/Predicates#when_falsyblock--block-signature-error_pool-waterfall)
-- [when_truthy](https://github.com/apneadiving/waterfall/wiki/Predicates#when_truthyblock--block-signature-error_pool-waterfall)
+- [when_falsy](https://github.com/apneadiving/waterfall/wiki/Predicates#when_falsyblock--block-signature-outflow-waterfall)
+- [when_truthy](https://github.com/apneadiving/waterfall/wiki/Predicates#when_truthyblock--block-signature-outflow-waterfall)
 - [dam](https://github.com/apneadiving/waterfall/wiki/Predicates#damany_object)
 - [on_dam](https://github.com/apneadiving/waterfall/wiki/Predicates#on_damblock--block-signature-error_pool-outflow-waterfall)
 
